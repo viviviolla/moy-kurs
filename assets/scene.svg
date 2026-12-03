@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081329"/>
+      <stop offset="0.55" stop-color="#14305a"/>
+      <stop offset="1" stop-color="#2a4d80"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonGlow">
+      <stop offset="0" stop-color="#fffbe6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fffbe6" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="crescent">
+      <circle cx="985" cy="82" r="34" fill="#fff"/>
+      <circle cx="1001" cy="72" r="31" fill="#000"/>
+    </mask>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <symbol id="fir" viewBox="0 0 40 80">
+      <rect x="17" y="66" width="6" height="14" fill="#2b1d18"/>
+      <polygon points="20,30 40,68 0,68" fill="currentColor"/>
+      <path d="M0 68 Q5 63 10 66 Q15 62 20 66 Q25 62 30 66 Q35 63 40 68 Z" fill="#eef4fb"/>
+      <polygon points="20,14 37,44 3,44" fill="currentColor"/>
+      <path d="M3 44 Q8 40 12 43 Q16 39 20 43 Q24 39 28 43 Q32 40 37 44 Z" fill="#eef4fb"/>
+      <polygon points="20,0 34,24 6,24" fill="currentColor"/>
+      <path d="M6 24 Q10 21 14 23 Q17 20 20 23 Q23 20 26 23 Q30 21 34 24 Z" fill="#eef4fb"/>
+      <polygon points="20,0 23,5 20,4 17,5" fill="#eef4fb"/>
+    </symbol>
+    <g id="house">
+      <ellipse cx="60" cy="40" rx="70" ry="60" fill="url(#glow)" opacity="0.55"/>
+      <rect x="0" y="40" width="120" height="80" fill="#4a2e2a"/>
+      <rect x="0" y="40" width="120" height="80" fill="none" stroke="#3a2320" stroke-width="2"/>
+      <circle cx="29" cy="77" r="36" fill="url(#glow)"/>
+      <circle cx="91" cy="77" r="36" fill="url(#glow)"/>
+      <rect x="16" y="62" width="26" height="30" fill="#ffcf6b"/>
+      <rect x="78" y="62" width="26" height="30" fill="#ffcf6b"/>
+      <path d="M29 62 V92 M16 77 H42 M91 62 V92 M78 77 H104" stroke="#4a2e2a" stroke-width="2.5"/>
+      <rect x="50" y="84" width="20" height="36" fill="#2c1a16"/>
+      <circle cx="66" cy="103" r="1.6" fill="#ffcf6b"/>
+      <rect x="88" y="0" width="14" height="30" fill="#5a3932"/>
+      <rect x="86" y="-5" width="18" height="7" rx="3" fill="#f3f7fc"/>
+      <path d="M95 -8 C88 -22 104 -32 96 -46 C90 -58 102 -66 98 -80" stroke="#c9d6e6" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.22"/>
+      <polygon points="-14,44 60,-8 134,44" fill="#6b3a31"/>
+      <path d="M-20 47 L60 -14 L140 47 L133 54 Q118 46 104 52 Q86 44 64 51 Q42 44 24 52 Q6 45 -13 54 Z" fill="#f3f7fc"/>
+      <ellipse cx="60" cy="121" rx="84" ry="10" fill="#eef3f9"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#sky)"/>
+
+  <g fill="#ffffff">
+    <circle cx="40" cy="30" r="1.2"/><circle cx="110" cy="70" r="1"/><circle cx="170" cy="22" r="1.5"/><circle cx="240" cy="95" r="1"/>
+    <circle cx="300" cy="40" r="1.3"/><circle cx="360" cy="110" r="0.9"/><circle cx="420" cy="28" r="1.1"/><circle cx="470" cy="80" r="1.4"/>
+    <circle cx="540" cy="18" r="1"/><circle cx="590" cy="64" r="1.2"/><circle cx="650" cy="35" r="0.9"/><circle cx="705" cy="100" r="1.3"/>
+    <circle cx="760" cy="22" r="1.1"/><circle cx="820" cy="70" r="1"/><circle cx="880" cy="30" r="1.5"/><circle cx="920" cy="130" r="0.9"/>
+    <circle cx="1060" cy="40" r="1.2"/><circle cx="1110" cy="110" r="1"/><circle cx="1160" cy="26" r="1.4"/><circle cx="1180" cy="150" r="0.9"/>
+    <circle cx="70" cy="140" r="0.9"/><circle cx="200" cy="150" r="1"/><circle cx="520" cy="140" r="0.8"/><circle cx="640" cy="150" r="1"/>
+  </g>
+
+  <circle cx="985" cy="82" r="110" fill="url(#moonGlow)"/>
+  <rect x="940" y="40" width="90" height="90" fill="#f6f1cf" mask="url(#crescent)"/>
+
+  <path d="M0 290 C150 240 300 262 450 238 C600 214 750 256 900 228 C1020 208 1120 236 1200 224 L1200 480 L0 480 Z" fill="#1e3a66"/>
+  <path d="M0 300 C160 262 310 280 460 258 C610 236 760 272 910 248 C1030 230 1130 254 1200 246 L1200 480 L0 480 Z" fill="#3b5f90" opacity="0.55"/>
+
+  <g style="color:#16325a">
+    <use href="#fir" x="330" y="232" width="34" height="68"/><use href="#fir" x="370" y="246" width="26" height="52"/>
+    <use href="#fir" x="530" y="226" width="30" height="60"/><use href="#fir" x="760" y="236" width="32" height="64"/>
+    <use href="#fir" x="800" y="250" width="24" height="48"/><use href="#fir" x="905" y="228" width="34" height="68"/>
+    <use href="#fir" x="950" y="244" width="26" height="52"/><use href="#fir" x="1010" y="236" width="30" height="60"/>
+    <use href="#fir" x="130" y="248" width="28" height="56"/><use href="#fir" x="470" y="240" width="26" height="52"/>
+  </g>
+
+  <path d="M0 352 C200 326 400 344 600 336 C800 328 1000 350 1200 330 L1200 480 L0 480 Z" fill="#dfe8f3"/>
+  <path d="M0 392 C220 370 420 386 640 378 C860 370 1020 392 1200 376 L1200 480 L0 480 Z" fill="#c6d6e8" opacity="0.6"/>
+
+  <use href="#house" transform="translate(430 252)"/>
+  <use href="#house" transform="translate(800 270) scale(0.85)"/>
+  <use href="#house" transform="translate(600 222) scale(1.25)"/>
+
+  <g>
+    <use href="#fir" x="180" y="100" width="140" height="280" style="color:#1f6a45"/>
+    <polygon points="250,82 255,94 268,94 258,102 262,115 250,107 238,115 242,102 232,94 245,94" fill="#ffd166"/>
+    <circle cx="250" cy="98" r="16" fill="#ffd166" opacity="0.25" filter="url(#soft)"/>
+    <g filter="url(#soft)" opacity="0.9">
+      <circle cx="243" cy="150" r="5" fill="#ff4d5e"/><circle cx="262" cy="168" r="5" fill="#6ec6ff"/>
+      <circle cx="228" cy="190" r="5" fill="#ffd166"/><circle cx="276" cy="200" r="5" fill="#ff4d5e"/>
+      <circle cx="248" cy="215" r="5" fill="#8ef0a7"/><circle cx="212" cy="245" r="5" fill="#6ec6ff"/>
+      <circle cx="288" cy="255" r="5" fill="#ffd166"/><circle cx="252" cy="268" r="5" fill="#ff4d5e"/>
+      <circle cx="200" cy="300" r="5" fill="#ffd166"/><circle cx="302" cy="305" r="5" fill="#8ef0a7"/>
+      <circle cx="238" cy="312" r="5" fill="#6ec6ff"/><circle cx="270" cy="330" r="5" fill="#ff4d5e"/>
+    </g>
+    <g>
+      <circle cx="243" cy="150" r="2.2" fill="#fff"/><circle cx="262" cy="168" r="2.2" fill="#fff"/><circle cx="228" cy="190" r="2.2" fill="#fff"/>
+      <circle cx="276" cy="200" r="2.2" fill="#fff"/><circle cx="248" cy="215" r="2.2" fill="#fff"/><circle cx="212" cy="245" r="2.2" fill="#fff"/>
+      <circle cx="288" cy="255" r="2.2" fill="#fff"/><circle cx="252" cy="268" r="2.2" fill="#fff"/><circle cx="200" cy="300" r="2.2" fill="#fff"/>
+      <circle cx="302" cy="305" r="2.2" fill="#fff"/><circle cx="238" cy="312" r="2.2" fill="#fff"/><circle cx="270" cy="330" r="2.2" fill="#fff"/>
+    </g>
+    <g>
+      <rect x="198" y="356" width="38" height="28" rx="2" fill="#1f7a4d"/><rect x="214" y="356" width="6" height="28" fill="#d0283a"/><rect x="198" y="366" width="38" height="6" fill="#d0283a"/>
+      <path d="M217 356 C206 344 204 356 217 356 C228 344 230 356 217 356" fill="none" stroke="#d0283a" stroke-width="3"/>
+      <rect x="264" y="364" width="30" height="22" rx="2" fill="#d0283a"/><rect x="276" y="364" width="6" height="22" fill="#ffd166"/><rect x="264" y="372" width="30" height="5" fill="#ffd166"/>
+      <rect x="238" y="370" width="24" height="18" rx="2" fill="#2f6fb5"/><rect x="247" y="370" width="5" height="18" fill="#f3f7fc"/>
+    </g>
+  </g>
+
+  <g style="color:#0d2140">
+    <use href="#fir" x="-30" y="200" width="110" height="220"/>
+    <use href="#fir" x="60" y="250" width="80" height="160"/>
+    <use href="#fir" x="1080" y="210" width="110" height="220"/>
+    <use href="#fir" x="1020" y="262" width="76" height="152"/>
+  </g>
+
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="150" cy="200" r="2"/><circle cx="380" cy="170" r="1.6"/><circle cx="560" cy="120" r="2.2"/><circle cx="690" cy="190" r="1.5"/>
+    <circle cx="870" cy="160" r="2"/><circle cx="1000" cy="210" r="1.6"/><circle cx="330" cy="300" r="1.8"/><circle cx="740" cy="320" r="1.5"/>
+  </g>
+</svg>
