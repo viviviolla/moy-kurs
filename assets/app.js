@@ -33,14 +33,24 @@
       '<a class="row-title" href="' + link(l.id) + '">' + esc(l.title) + '</a>' +
       '<span class="pills">' + parts + '</span></div>';
   }
-  function grouped(sec) {
+  function clipOf(l) {
+    var c = null;
+    l.parts.forEach(function (p) { p.units.forEach(function (u) { if (u.clip && !c) c = u.clip; }); });
+    return c;
+  }
+  function bioRow(l) {
+    var c = clipOf(l);
+    return '<div class="row">' + checkbox(l.id) + '<a class="row-title" href="' + link(l.id) + '">' + esc(l.title) + '</a>' +
+      '<span class="pills">' + (c ? '<a class="pill" href="' + link(l.id) + '">▶&#xFE0E; ' + fmtDur(c.dur) + '</a>' : '') + '</span></div>';
+  }
+  function grouped(sec, row) {
     var groups = {}, names = [];
     C.lessons.filter(function (l) { return l.sec === sec; }).forEach(function (l) {
       if (!groups[l.group]) { groups[l.group] = []; names.push(l.group); }
       groups[l.group].push(l);
     });
     return names.map(function (n) {
-      return '<section class="group"><h2>' + esc(n) + '</h2>' + groups[n].map(function (l) { return lessonRow(l, false); }).join('') + '</section>';
+      return '<section class="group"><h2>' + esc(n) + '</h2>' + groups[n].map(row || function (l) { return lessonRow(l, false); }).join('') + '</section>';
     }).join('');
   }
 
@@ -53,7 +63,8 @@
       ['#/training', 'Тренировки', 'Дом, зал, комплексы'],
       ['#/nutrition', 'Питание', 'Меню, рецепты, лекции'],
       ['#/lectures', 'Лекции', 'Живот, ягодицы, восстановление'],
-      ['#/sos', 'SOS-протоколы', 'Быстрая помощь']
+      ['#/sos', 'SOS-протоколы', 'Быстрая помощь'],
+      ['#/bm', 'Biomachine', 'Рутины, фокус, тренинг, сон, питание']
     ];
     var gifts = '<div class="tiles">' + tiles.map(function (t) {
       return '<a class="tile" href="' + t[0] + '"><i class="bow"></i><b>' + t[1] + '</b><span>' + t[2] + '</span></a>';
@@ -132,6 +143,45 @@
     }).join('') + '</ul>';
   }
 
+  // Уроки Biomachine: на компьютере играет файл из папки, онлайн видео сначала загружается и расшифровывается.
+  var CLIPS = [], clipUrl = null, clipRun = 0;
+  function clipBlock(c) {
+    var info = '<div class="muted small">' + fmtDur(c.dur) + '</div>';
+    if (!C.web) {
+      return '<div class="video"><video controls preload="none" poster="' + esc(encodeURI(c.poster)) + '" src="' + esc(encodeURI(c.path)) + '"></video>' + info + '</div>';
+    }
+    if (!c.enc) return '<div class="missing">Это видео есть только на компьютере.</div>';
+    CLIPS.push(c);
+    return '<div class="video"><button type="button" class="yt-play clip-play" data-clip="' + (CLIPS.length - 1) + '" aria-label="Смотреть видео">' +
+      '<img alt="" data-enc="' + esc(c.poster.enc) + '" data-n="' + c.poster.n + '" data-mime="image/jpeg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">' +
+      '<span>▶&#xFE0E;</span></button><div class="muted small clip-info">' + fmtDur(c.dur) + ' · перед просмотром загрузится ' + fmtSize(c.size) + '</div></div>';
+  }
+  function playClip(btn) {
+    var c = CLIPS[+btn.getAttribute('data-clip')], box = btn.parentNode, info = box.querySelector('.clip-info'), run = ++clipRun;
+    var badge = btn.querySelector('span');
+    function progress(p) { badge.textContent = Math.round(p * 100) + '%'; }
+    btn.disabled = true; progress(0);
+    info.textContent = 'Загружаю видео, ' + fmtSize(c.size) + '. Не закрывайте страницу.';
+    window.WEB.loadBlob(c, progress, function () { return run !== clipRun; }).then(function (blob) {
+      if (run !== clipRun) return;
+      clipUrl = URL.createObjectURL(blob);
+      var v = document.createElement('video');
+      v.controls = true; v.setAttribute('playsinline', ''); v.src = clipUrl;
+      box.replaceChild(v, btn);
+      info.textContent = fmtDur(c.dur);
+      var pr = v.play(); // iPad может попросить нажать ▶ ещё раз
+      if (pr && pr.catch) pr.catch(function () {});
+    }).catch(function () {
+      if (run !== clipRun) return;
+      btn.disabled = false; badge.innerHTML = '▶&#xFE0E;';
+      info.textContent = 'Видео не загрузилось. Проверьте интернет и нажмите ещё раз.';
+    });
+  }
+  function dropClip() {
+    clipRun++; CLIPS = [];
+    if (clipUrl) { URL.revokeObjectURL(clipUrl); clipUrl = null; }
+  }
+
   function videoBlock(id) {
     var v = C.videos[id] || {};
     if (C.web) {
@@ -187,8 +237,9 @@
     var body = l.parts.map(function (p, i) {
       var units = p.units.map(function (u) {
         return '<div class="unit">' + (u.title ? '<h3>' + esc(u.title) + '</h3>' : '') +
-          (u.html ? '<div class="text">' + u.html + '</div>' : '') +
+          (u.html ? '<div class="text' + (l.sec === 'bm' ? ' notes' : '') + '">' + u.html + '</div>' : '') +
           (u.video ? videoBlock(u.video) : '') +
+          (u.clip ? clipBlock(u.clip) : '') +
           (u.quiz ? quizBlock(u.quiz) : '') +
           (u.files ? fileList(u.files) : '') + '</div>';
       }).join('');
@@ -205,16 +256,17 @@
     var h = location.hash.replace(/^#\/?/, '').split('?')[0];
     var parts = h.split('/');
     var html;
-    WEBFILES = [];
+    WEBFILES = []; dropClip();
     if (parts[0] === 'lesson') html = lesson(decodeURIComponent(parts[1] || ''), parts[2]);
     else if (parts[0] === 'training') html = training();
     else if (parts[0] === 'nutrition') html = '<h1>Питание</h1>' + grouped('nutrition');
     else if (parts[0] === 'lectures') html = '<h1>Лекции</h1>' + grouped('lectures');
     else if (parts[0] === 'sos') html = sos();
+    else if (parts[0] === 'bm') html = '<h1>Biomachine</h1>' + grouped('bm', bioRow);
     else if (parts[0] === 'files') html = files();
     else if (parts[0] === 'tracker') html = tracker();
     else html = home();
-    var isHome = !parts[0] || ['lesson', 'training', 'nutrition', 'lectures', 'sos', 'files', 'tracker'].indexOf(parts[0]) < 0;
+    var isHome = !parts[0] || ['lesson', 'training', 'nutrition', 'lectures', 'sos', 'bm', 'files', 'tracker'].indexOf(parts[0]) < 0;
     document.body.className = isHome ? 'home' : 'inner';
     var navKey = parts[0] === 'lesson' ? ((byId[decodeURIComponent(parts[1] || '')] || {}).sec || '') : parts[0];
     document.querySelectorAll('.side nav a').forEach(function (a) {
@@ -228,7 +280,7 @@
         var box = v.parentNode, yt = box.getAttribute('data-yt');
         box.innerHTML = yt
           ? '<div class="missing">Видео ещё не скачано на компьютер. <a href="' + yt + '" target="_blank" rel="noopener">Смотреть на YouTube</a></div>'
-          : '<div class="missing">Видеофайл не найден в папке «файлы».</div>';
+          : '<div class="missing">Видео не открылось. Проверьте, что файл лежит в папке курса.</div>';
       });
     });
   }
@@ -242,6 +294,15 @@
     if (qk) localStorage.setItem(qk, t.value);
   });
   app.addEventListener('click', function (e) {
+    var to = e.target.closest && e.target.closest('[data-to]');
+    if (to) {
+      e.preventDefault();
+      var head = document.getElementById(to.getAttribute('data-to'));
+      if (head) head.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    var clip = e.target.closest && e.target.closest('[data-clip]');
+    if (clip && window.WEB) { playClip(clip); return; }
     var yt = e.target.closest && e.target.closest('[data-yt-id]');
     if (yt) {
       var id = encodeURIComponent(yt.getAttribute('data-yt-id'));

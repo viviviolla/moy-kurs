@@ -31,17 +31,26 @@
       return JSON.parse(new TextDecoder().decode(plain));
     });
   }
-  function decryptBlob(id, n, mime) {
-    var parts = [], i = 0;
-    function next() {
-      if (i >= n) return Promise.resolve(new Blob(parts, { type: mime }));
-      return fetchBin('f/' + id + '.' + i).then(open).then(function (p) { parts.push(p); i++; return next(); });
+  // Части загружаются по три сразу; сбой сети повторяется один раз.
+  function decryptBlob(id, n, mime, onProgress, cancelled) {
+    var parts = new Array(n), next = 0, done = 0;
+    function part(i) { return fetchBin('f/' + id + '.' + i).then(open); }
+    function worker() {
+      if (next >= n) return Promise.resolve();
+      if (cancelled && cancelled()) return Promise.reject(new Error('cancelled'));
+      var i = next++;
+      return part(i).catch(function () { return part(i); }).then(function (p) {
+        parts[i] = new Blob([p]); done++;
+        if (onProgress) onProgress(done / n);
+        return worker();
+      });
     }
-    return next();
+    return Promise.all([worker(), worker(), worker()]).then(function () { return new Blob(parts, { type: mime }); });
   }
 
   var imgCache = {};
   window.WEB = {
+    loadBlob: function (f, onProgress, cancelled) { return decryptBlob(f.enc, f.n, f.mime, onProgress, cancelled); },
     openFile: function (f, win) {
       return decryptBlob(f.enc, f.n, f.mime).then(function (blob) {
         var url = URL.createObjectURL(blob);
